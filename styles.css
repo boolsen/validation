@@ -1,0 +1,12 @@
+.input-data > * {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+input:valid {
+    outline: 1px solid lightgreen;
+}
+
+input:invalid {
+    outline: 1px solid red;
+}
