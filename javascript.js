@@ -4,52 +4,63 @@ const postalCode = document.querySelector('.postal-code');
 const password = document.querySelector('.password');
 const passwordConfirmation = document.querySelector('.password-confirmation');
 const submit = document.querySelector('.submit');
+const form = document.querySelector('.input-data');
+const errorMsg = document.querySelector('.error-message');
 
 email.addEventListener("blur", (event) => {
     if(email.validity.valueMissing) {
-        email.setCustomValidity("Email is required")
+        errorMsg.textContent = "Email is required";
+        console.log(email.validity);
     } else if (email.validity.typeMismatch) {
-        email.setCustomValidity("Not a valid email");
+        errorMsg.textContent = "Submit a valid email";
     } else {
-        email.setCustomValidity("");
+        errorMsg.textContent = "";
     }
 })
 
 country.addEventListener("blur", (event) => {
     if(country.validity.valueMissing) {
-        country.setCustomValidity("country is required")
+        errorMsg.textContent = "country is required";
     } else {
-        country.setCustomValidity("");
+        errorMsg.textContent = "";
     }
 })
 
 postalCode.addEventListener("blur", (event) => {
     if(postalCode.validity.valueMissing) {
-        postalCode.setCustomValidity("postalCode is required")
+        errorMsg.textContent = "postalCode is required";
     } else if (postalCode.validity.typeMismatch) {
-        postalCode.setCustomValidity("Not a valid postalCode");
+        errorMsg.textContent = "Not a valid postalCode";
     } else {
-        postalCode.setCustomValidity("");
+        errorMsg.textContent = "";
     }
 })
 
 password.addEventListener("blur", (event) => {
     if(password.validity.valueMissing) {
-        password.setCustomValidity("password is required")
+        errorMsg.textContent = "password is required";
     } else if (password.validity.tooShort) {
-        password.setCustomValidity("Password is not long enough");
+        errorMsg.textContent = "Password is not long enough";
     } else {
-        password.setCustomValidity("");
+        errorMsg.textContent = "";
     }
 })
 
 passwordConfirmation.addEventListener("blur", (event) => {
     if(passwordConfirmation.validity.valueMissing) {
-        passwordConfirmation.setCustomValidity("passwordConfirmation is required")
+        errorMsg.textContent = "passwordConfirmation is required";
     } else if (password.value !== passwordConfirmation.value) {
         console.log(password.validity);
-        passwordConfirmation.setCustomValidity("Passwords do not match");
+        errorMsg.textContent = "Passwords do not match";
     } else {
-        passwordConfirmation.setCustomValidity("");
+        errorMsg.textContent = "";
+    }
+})
+
+submit.addEventListener("click", (event) => {
+    if (!form.checkValidity()) {
+        alert("not valid")
+    } else {
+        alert("Form validated");
     }
 })

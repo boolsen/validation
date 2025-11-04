@@ -7,7 +7,7 @@
     <script src="javascript.js" defer></script>
 </head>
 <body>
-    <form action="#" novalidate>
+    <form action="#" class="input-data" novalidate>
         <label for="email">Email</label><br>
         <input required name="email" type="email" class="email">
         <br><label for="country">Country</label><br>
@@ -19,6 +19,7 @@
         <br><label for="password-confirmation">Password confirmation</label><br>
         <input required type="password" class="password-confirmation" name="password-confirmation"><br>
         <button class="submit">SUBMIT</button>
+        <BR><span class="error-message"></span>
     </form>
 </body>
 </html>
